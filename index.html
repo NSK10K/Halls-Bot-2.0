@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZEXISTEY BOT™</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --main:#00ff66;   /* Green color */
+  --bg:#000;
+}
+
+
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--main);
+  overflow:hidden;
+  background:var(--bg);
+}
+
+#bg-canvas{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  z-index:-1;
+}
+
+.wrapper{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.page{
+  display:none;
+  width:100%;
+  max-width:450px;
+  padding:25px;
+  text-align:center;
+  border:2px solid var(--main);
+  border-radius:14px;
+  background:rgba(0,0,0,0.7);
+  box-shadow:0 0 20px var(--main),0 0 40px var(--main);
+}
+
+.active{display:block}
+
+input,select,button{
+  width:90%;
+  max-width:350px;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:none;
+  font-size:16px;
+}
+
+button{
+  background:var(--main);
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:disabled{background:#555;color:#aaa}
+
+.bot-box{
+  border:1px solid var(--main);
+  padding:15px;
+  margin:12px 0;
+  border-radius:12px;
+  cursor:pointer;
+  text-align:left;
+  transition:.3s;
+  position:relative;
+}
+
+.bot-box h3{
+  margin:0;
+  font-size:18px;
+}
+
+.bot-box p{
+  margin:5px 0;
+  font-size:14px;
+}
+
+.status{
+  font-size:13px;
+  font-weight:bold;
+}
+
+.online{color:#00ff66;}
+.busy{color:#ffcc00;}
+
+.bot-box.active,
+.bot-box:hover{
+  background:var(--main);
+  color:#000;
+}
+
+.bot-box.active .online,
+.bot-box.active .busy{
+  color:#000;
+}
+
+.tag{
+  background:gold;
+  color:#000;
+  font-size:11px;
+  padding:2px 6px;
+  border-radius:6px;
+  margin-left:6px;
+}
+
+.loader{
+  width:100%;
+  height:6px;
+  background:#222;
+  border-radius:10px;
+  overflow:hidden;
+  margin:6px 0;
+}
+
+.loader::after{
+  content:"";
+  display:block;
+  height:100%;
+  width:40%;
+  background:var(--main);
+  animation:load 1.5s infinite;
+}
+
+@keyframes load{
+  0%{margin-left:-40%}
+  100%{margin-left:100%}
+}
+
+.probability{
+  margin-top:8px;
+  font-size:13px;
+}
+
+.bar{
+  width:100%;
+  height:8px;
+  background:#222;
+  border-radius:10px;
+  overflow:hidden;
+  margin:4px 0;
+}
+
+.fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#ff004c,#00ff66);
+  border-radius:10px;
+  transition:width 1.5s;
+}
+
+.terminal{
+  background:#000;
+  color:#00ff00;
+  text-align:left;
+  padding:15px;
+  height:280px;
+  overflow:auto;
+  font-family:monospace;
+  border-radius:8px;
+}
+
+.success{
+  font-size:22px;
+  margin-top:15px;
+}
+
+.youtube-box{
+  margin-top:25px;
+  padding:15px;
+  border:1px solid var(--main);
+  border-radius:10px;
+}
+
+.youtube-box img{width:60px}
+.youtube-box a{
+  color:var(--main);
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.vip-badge{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin:20px 0;
+  padding:12px;
+  border:2px solid gold;
+  border-radius:12px;
+  box-shadow:0 0 20px gold,0 0 40px gold;
+  animation:vipGlow 1.5s infinite alternate;
+}
+
+.vip-badge img{
+  width:50px;
+}
+
+.vip-badge span{
+  font-size:18px;
+  font-weight:bold;
+  color:gold;
+}
+
+@keyframes vipGlow{
+  0%{box-shadow:0 0 15px gold,0 0 30px gold;}
+  100%{box-shadow:0 0 25px gold,0 0 50px gold;}
+}
+</style>
+</head>
+
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<div class="wrapper">
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h2>FREE FIRE BOT</h2>
+  <input type="text" id="uid" placeholder="Enter Guild UID">
+  <select id="country">
+    <option value="">Select Country</option>
+    <option>🇮🇳 India</option>
+    <option>🇧🇷 Brazil</option>
+    <option>🇮🇩 Indonesia</option>
+    <option>🇧🇩 Bangladesh</option>
+    <option>🇵🇰 Pakistan</option>
+    <option>🇹🇭 Thailand</option>
+    <option>🇻🇳 Vietnam</option>
+    <option>🇲🇾 Malaysia</option>
+    <option>🇲🇽 Mexico</option>
+    <option>🇷🇺 Russia</option>
+  </select>
+  <select id="device">
+    <option value="">Select Device</option>
+    <option>Samsung</option>
+    <option>Redmi</option>
+    <option>Realme</option>
+    <option>Vivo</option>
+    <option>iQOO</option>
+    <option>OnePlus</option>
+    <option>Oppo</option>
+    <option>Poco</option>
+    <option>Infinix</option>
+    <option>Tecno</option>
+    <option>Micromax</option>
+    <option>Lava</option>
+    <option>Karbonn</option>
+    <option>Asus</option>
+    <option>Motorola</option>
+    <option>Nokia</option>
+    <option>Google Pixel</option>
+    <option>Sony</option>
+    <option>Huawei</option>
+    <option>Honor</option>
+    <option>Lenovo</option>
+    <option>ZTE</option>
+    <option>Meizu</option>
+    <option>Sharp</option>
+    <option>LG</option>
+    <option>HTC</option>
+    <option>Nothing</option>
+    <option>iPhone</option>
+    <option>BlackBerry</option>
+    <option>Panasonic</option>
+  </select>
+  <button onclick="goPage2()">NEXT</button>
+</div>
+
+<!-- PAGE 2 (BOTS) -->
+<div class="page" id="page2">
+  <h2>Select Bot</h2>
+
+  <div class="bot-box best" onclick="selectBot(this,'ULTRA BOT')">
+    <h3>🤖 ULTRA BOT <span class="tag">RECOMMENDED</span></h3>
+    <p>⚡ Power: 500+</p>
+    <div class="loader"></div>
+    <div class="probability">
+      <span>Success Rate</span>
+      <div class="bar"><div class="fill" data-rate="92"></div></div>
+      <small>92% Guaranteed</small>
+    </div>
+    <span class="status online">● ONLINE</span>
+  </div>
+
+  <div class="bot-box" onclick="selectBot(this,'VIP BOT')">
+    <h3>🤖 VIP BOT</h3>
+    <p>⚡ Power: 300+</p>
+    <div class="loader"></div>
+    <div class="probability">
+      <span>Success Rate</span>
+      <div class="bar"><div class="fill" data-rate="85"></div></div>
+      <small>85% Guaranteed</small>
+    </div>
+    <span class="status online">● ONLINE</span>
+  </div>
+
+  <div class="bot-box" onclick="selectBot(this,'PRO BOT')">
+    <h3>🤖 PRO BOT</h3>
+    <p>⚡ Power: 150+</p>
+    <div class="loader"></div>
+    <div class="probability">
+      <span>Success Rate</span>
+      <div class="bar"><div class="fill" data-rate="78"></div></div>
+      <small>78% Guaranteed</small>
+    </div>
+    <span class="status busy">● BUSY</span>
+  </div>
+
+  <button onclick="startProcess15()">NEXT</button>
+</div>
+
+<!-- PROCESS 15 -->
+<div class="page" id="process15">
+  <h2>Processing...</h2>
+  <p id="count15">Activation in: 15s</p>
+  <div class="terminal" id="term15"></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h2>Upload Bot File</h2>
+
+  <!-- DOWNLOAD FILE BUTTON -->
+  <a href="https://earnlinks.in/oaarI" download>
+    <button>DOWNLOAD BOT FILE</button>
+  </a>
+
+  <input type="file" id="botFile" onchange="checkFile()">
+  <button id="connectBtn" disabled onclick="startProcess30()">CONNECT BOT</button>
+</div>
+
+<!-- PROCESS 30 -->
+<div class="page" id="process30">
+  <h2>Connecting...</h2>
+  <p id="count30">Finalizing in: 30s</p>
+  <div class="terminal" id="term30"></div>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="final">
+  <h2 class="success">🎉 CONGRATULATIONS 🎉</h2>
+  <p class="success">ZEXISTEY BOT™ CONNECTING SUCCESSFUL</p>
+
+  <div class="vip-badge">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Gold_medal_icon.png" alt="VIP Badge">
+  <div>
+    <span>VIP STATUS ACTIVATED</span>
+    <p style="margin:6px 0;font-size:13px;color:gold;">ULTRA BOT ACCESS GRANTED</p>
+  </div>
+</div>
+
+  <div class="youtube-box">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png">
+    <p>
+      🔴 Subscribe our YouTube Channel<br>
+      <a href="https://youtube.com/@zexistey" target="_blank">
+        ZEXISTEY 
+      </a>
+    </p>
+  </div>
+</div>
+
+</div>
+
+<script>
+
+function checkFile(){
+  const fileInput=document.getElementById("botFile");
+  const file=fileInput.files[0];
+
+  if(!file) return;
+
+  if(file.name.toLowerCase() !== "gest account.html"){
+    alert("Only 'gest account.html' file allowed!");
+    fileInput.value="";
+    document.getElementById("connectBtn").disabled=true;
+  }else{
+    document.getElementById("connectBtn").disabled=false;
+  }
+}
+
+
+// MATRIX BACKGROUND
+const c=document.getElementById("bg-canvas"),x=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+window.addEventListener("resize",()=>{c.width=innerWidth;c.height=innerHeight;});
+let y=Array(120).fill(0);
+function m(){
+  x.fillStyle="rgba(0,0,0,.1)";
+  x.fillRect(0,0,c.width,c.height);
+  x.fillStyle=varMain="#00ff66";
+  x.font="14px monospace";
+  y.forEach((v,i)=>{
+    let t=String.fromCharCode(33+Math.random()*94);
+    x.fillText(t,i*12,v);
+    y[i]=v>c.height?0:v+14;
+  });
+  requestAnimationFrame(m);
+}m();
+
+// PAGE SHOW
+let bot="";
+function show(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+// PAGE 1 NEXT
+function goPage2(){
+  if(!uid.value||!country.value||!device.value){
+    alert("Fill all details");return;
+  }
+  show("page2");
+}
+
+// BOT SELECT
+function selectBot(e,n){
+  document.querySelectorAll(".bot-box").forEach(b=>{
+    b.classList.remove("active");
+    let f=b.querySelector(".fill");
+    if(f) f.style.width="0";
+  });
+  e.classList.add("active");
+  bot=n;
+  // Animate success meter
+  let fill=e.querySelector(".fill");
+  if(fill){
+    let rate=fill.getAttribute("data-rate");
+    setTimeout(()=>fill.style.width=rate+"%",200);
+  }
+}
+
+// AUTO BEST BOT ON LOAD
+window.onload=()=>{
+  const best=document.querySelector(".bot-box.best");
+  if(best){
+    best.classList.add("active");
+    bot="ULTRA BOT";
+    let fill=best.querySelector(".fill");
+    if(fill) setTimeout(()=>fill.style.width=fill.getAttribute("data-rate")+"%",200);
+  }
+};
+
+// PROCESS RUN FUNCTION
+function run(lines,time,id,next){
+  let t=document.getElementById(id),i=0;
+  let s=setInterval(()=>{t.innerHTML+="$ "+lines[i++%lines.length]+"<br>";},700);
+  setTimeout(()=>{clearInterval(s); showFinalOrNext(next);},time);
+}
+
+// COUNTDOWN
+function countdown(id,time){
+  let t=document.getElementById(id);
+  let s=time;
+  let i=setInterval(()=>{
+    t.innerText="Activation in: "+s+"s";
+    s--;
+    if(s<0) clearInterval(i);
+  },1000);
+}
+
+// START PROCESS 15
+function startProcess15(){
+  if(!bot){alert("Select bot");return;}
+  show("process15");
+  countdown("count15",15);
+  run([
+    "Connecting server...",
+    "Selected: "+bot,
+    "Checking success probability...",
+    "Processing..."
+  ],15000,"term15","page3");
+}
+
+// START PROCESS 30
+function startProcess30(){
+  show("process30");
+  countdown("count30",30);
+  run([
+    "Validating file...",
+    "Guild UID verified",
+    "Bot activated successfully"
+  ],30000,"term30","final");
+}
+
+// SHOW FINAL VIP PAGE
+function showFinalOrNext(next){
+  if(next==="final"){ show("final"); 
+    const vip=document.querySelector(".vip-badge");
+    if(vip){
+      vip.style.transform="scale(0)";
+      setTimeout(()=>vip.style.transform="scale(1)",500);
+      vip.style.transition="transform 0.5s ease-out";
+    }
+  }else show(next);
+}
+</script>
+</body>
+</html>
